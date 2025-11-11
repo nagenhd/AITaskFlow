@@ -13,7 +13,7 @@ export default function HeroSection({ onStartTrial }: HeroSectionProps) {
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#667EEA]/90 via-[#764BA2]/85 to-[#667EEA]/90" />
+      <div className="absolute inset-0 hero-gradient-animated opacity-90" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 py-32 text-center">
         <h1
