@@ -19,6 +19,7 @@ interface SignupModalProps {
 export default function SignupModal({ open, onOpenChange }: SignupModalProps) {
   const [formData, setFormData] = useState({
     name: "",
+    age: "",
     email: "",
     company: "",
   });
@@ -26,7 +27,7 @@ export default function SignupModal({ open, onOpenChange }: SignupModalProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log("Signup submitted:", formData);
-    setFormData({ name: "", email: "", company: "" });
+    setFormData({ name: "", age: "", email: "", company: "" });
     onOpenChange(false);
   };
 
@@ -61,6 +62,35 @@ export default function SignupModal({ open, onOpenChange }: SignupModalProps) {
             />
           </div>
           <div className="space-y-2">
+            <Label htmlFor="age">Age</Label>
+            <Input
+              id="age"
+              type="number"
+              placeholder="25"
+              min="18"
+              max="100"
+              value={formData.age}
+              onChange={(e) =>
+                setFormData({ ...formData, age: e.target.value })
+              }
+              required
+              data-testid="input-signup-age"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="company">Organization Name</Label>
+            <Input
+              id="company"
+              placeholder="Acme Inc."
+              value={formData.company}
+              onChange={(e) =>
+                setFormData({ ...formData, company: e.target.value })
+              }
+              required
+              data-testid="input-signup-company"
+            />
+          </div>
+          <div className="space-y-2">
             <Label htmlFor="email">Work Email</Label>
             <Input
               id="email"
@@ -72,19 +102,6 @@ export default function SignupModal({ open, onOpenChange }: SignupModalProps) {
               }
               required
               data-testid="input-signup-email"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="company">Company Name</Label>
-            <Input
-              id="company"
-              placeholder="Acme Inc."
-              value={formData.company}
-              onChange={(e) =>
-                setFormData({ ...formData, company: e.target.value })
-              }
-              required
-              data-testid="input-signup-company"
             />
           </div>
           <Button type="submit" className="w-full" size="lg" data-testid="button-signup-submit">
