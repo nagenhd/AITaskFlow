@@ -33,21 +33,33 @@ export default function Navigation() {
           <div className="hidden md:flex items-center gap-8">
             <a
               href="#features"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
               data-testid="link-features"
             >
               Features
             </a>
             <a
               href="#testimonials"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
               data-testid="link-testimonials"
             >
               Testimonials
             </a>
             <a
               href="#contact"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
               data-testid="link-contact"
             >
               Contact
