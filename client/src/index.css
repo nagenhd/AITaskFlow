@@ -178,6 +178,31 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .hero-gradient-animated {
+    background: linear-gradient(
+      135deg,
+      #667EEA 0%,
+      #764BA2 25%,
+      #667EEA 50%,
+      #8B5CF6 75%,
+      #667EEA 100%
+    );
+    background-size: 200% 200%;
+    animation: gradient-shift 15s ease infinite;
+  }
 }
 
 /**
