@@ -2,7 +2,11 @@ import { Button } from "@/components/ui/button";
 import { Play, ArrowRight } from "lucide-react";
 import heroImage from "@assets/generated_images/AI_dashboard_hero_background_e65ba149.png";
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onStartTrial: () => void;
+}
+
+export default function HeroSection({ onStartTrial }: HeroSectionProps) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div
@@ -33,6 +37,7 @@ export default function HeroSection() {
           <Button
             size="lg"
             className="bg-white/95 hover:bg-white text-[#667EEA] backdrop-blur-md border border-white/20 min-w-[200px]"
+            onClick={onStartTrial}
             data-testid="button-start-trial"
           >
             Start Free Trial
